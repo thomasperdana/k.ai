@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Techniques Mastery - Unlock the Full Potential of AI Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #151932;
+            --bg-tertiary: #1e2139;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-dark: #4f46e5;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border: #2a2e4a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-light);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="40" stroke="%236366f1" stroke-width="0.5" fill="none" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Techniques Grid */
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .technique-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technique-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        .technique-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .technique-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .technique-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .technique-timestamp {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+        }
+
+        .technique-content h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--accent-light);
+        }
+
+        .technique-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .technique-example {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--accent);
+        }
+
+        .technique-example p {
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .technique-advice {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .technique-advice ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .technique-advice li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .technique-advice li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+        }
+
+        /* Case Study Section */
+        .case-study {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .case-study h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .case-study-step {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .case-study-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .step-content {
+            padding-left: 4rem;
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table th {
+            background: var(--bg-primary);
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .calculation-box {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--success);
+        }
+
+        .calculation-box h3 {
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .calculation-box p {
+            color: var(--text-secondary);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 4rem;
+            border: 1px solid var(--border);
+        }
+
+        .summary-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .mistake-card {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--error);
+            transition: transform 0.3s;
+        }
+
+        .mistake-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .mistake-card h3 {
+            color: var(--error);
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .mistake-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .final-advice {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid var(--accent);
+        }
+
+        .final-advice h3 {
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .final-advice ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .final-advice li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .final-advice li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-light);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .video-container iframe {
+                height: 250px;
+            }
+
+            .techniques-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-content {
+                padding-left: 0;
+            }
+
+            .mistakes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 20px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient);
+            border: 3px solid var(--bg-secondary);
+        }
+
+        .timeline-content {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .timeline-content h4 {
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                AI Techniques Mastery
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#techniques">Techniques</a></li>
+                <li><a href="#case-study">Case Study</a></li>
+                <li><a href="#summary">Summary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Stop Using AI Wrong</h1>
+            <p>30 Techniques You're Missing to Unlock the Full Potential of AI Tools</p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Vw5Co2MTkvw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="techniques">
+            <h2 class="section-title">Comprehensive Guide to AI Techniques</h2>
+            <p class="section-subtitle">Master these techniques to transform how you use AI tools like ChatGPT, Claude, Gemini, and others</p>
+
+            <div class="techniques-grid">
+                <!-- Technique 1 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">1</div>
+                        <h3 class="technique-title">Break Tasks Into Steps</h3>
+                    </div>
+                    <div class="technique-timestamp">03:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Large language models (LLMs) struggle with complex, broad prompts because they try to handle everything at once, often producing generic results. Breaking tasks into smaller, focused steps allows the AI to concentrate on each part, improving quality and relevance.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong> Instead of asking, "Write a complete marketing strategy," break it down:</p>
+                            <p>Step 1: List top 5 marketing channels for early-stage B2B SaaS companies targeting IT managers.</p>
+                            <p>Step 2: For each channel, suggest one low-budget tactic to start immediately.</p>
+                            <p>Step 3: Develop a week-by-week LinkedIn execution plan for the LinkedIn tactic.</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Always decompose complex requests into sequential prompts.</li>
+                                <li>Build each prompt on the previous output to steer the conversation effectively.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 2 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">2</div>
+                        <h3 class="technique-title">Use Roles and Personas</h3>
+                    </div>
+                    <div class="technique-timestamp">04:30</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Assigning a specific role to the AI activates relevant parts of its training, resulting in sharper, more strategic answers.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong> Instead of "What should I prioritize in my product roadmap?" say:</p>
+                            <p>"You are a senior product manager at Atlassian with 10 years of experience in collaboration tools. What should I prioritize in my project management app roadmap?"</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Be very specific about the role, experience, and context.</li>
+                                <li>Tailor the persona to your industry or project for better output.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 3 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">3</div>
+                        <h3 class="technique-title">Chain Prompting</h3>
+                    </div>
+                    <div class="technique-timestamp">06:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Chain prompting builds a pipeline where each prompt refines or expands on the previous output, enabling faster, higher-quality content creation without restarting from scratch.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>Step 1: Research and summarize benefits of asynchronous communication for remote teams.</p>
+                            <p>Step 2: Turn the summary into a 5-tweet Twitter thread.</p>
+                            <p>Step 3: Expand tweet #3 into a 500-word LinkedIn article with a hook, body, and call to action.</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use chain prompting to create multi-format content efficiently.</li>
+                                <li>Avoid re-explaining context; let each step build on the last.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 4 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">4</div>
+                        <h3 class="technique-title">Self-Critique Hack</h3>
+                    </div>
+                    <div class="technique-timestamp">07:30</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Asking the AI to critique its own output forces it into a metacognitive mode, improving clarity, engagement, and actionability.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong> After receiving an answer, prompt:</p>
+                            <p>"Analyze your previous answer. What are three weaknesses? Rewrite it addressing those."</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Always request a self-review and revision for better quality.</li>
+                                <li>Use this two-step process to elevate first drafts.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 5 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">5</div>
+                        <h3 class="technique-title">Clear Context When Switching Topics</h3>
+                    </div>
+                    <div class="technique-timestamp">08:45</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Explicitly telling the AI to forget previous topics prevents confusion and context carryover.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>Say: "Forget everything about marketing. New topic: project management."</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use this technique when changing subjects mid-conversation to reset context.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 6 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">6</div>
+                        <h3 class="technique-title">Use Examples to Guide Output</h3>
+                    </div>
+                    <div class="technique-timestamp">09:30</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Showing the AI an example of the desired style, tone, or format helps it mirror that in its output.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>Paste an Apple product description and say:</p>
+                            <p>"Write a product description for my app in this exact style."</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Provide concrete examples rather than vague style instructions.</li>
+                                <li>Use this for consistent, on-brand content.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 7 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">7</div>
+                        <h3 class="technique-title">Custom Instructions in ChatGPT</h3>
+                    </div>
+                    <div class="technique-timestamp">10:15</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Setting custom instructions loads your preferences and context into every conversation, saving time and avoiding repetition.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Define your role, preferred response style, and formatting in settings.</li>
+                                <li>Use this to maintain consistency across sessions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 8 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">8</div>
+                        <h3 class="technique-title">Projects in ChatGPT</h3>
+                    </div>
+                    <div class="technique-timestamp">11:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Organize work by creating projects where you can upload files (brand guidelines, research) and set custom instructions per project.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use projects to keep context and previous conversations accessible.</li>
+                                <li>Avoid repeating context by leveraging project-specific instructions.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 9 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">9</div>
+                        <h3 class="technique-title">LLM → Image Workflow</h3>
+                    </div>
+                    <div class="technique-timestamp">12:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Describe the desired image in plain English, have ChatGPT generate a detailed prompt with style keywords, then use an image generator like Nano Banana.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>"I need an image for LinkedIn about productivity: clean workspace, natural light, laptop, coffee cup, calm mood."</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use iterative refinement to adjust brightness, mood, or composition via conversational prompts.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 10 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">10</div>
+                        <h3 class="technique-title">Iterative Refinement</h3>
+                    </div>
+                    <div class="technique-timestamp">13:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Start with a broad prompt for composition, then refine by adding details and regenerating images based on feedback.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use feedback loops to turn image generation into a controlled design process.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 11 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">11</div>
+                        <h3 class="technique-title">DALL·E in ChatGPT for Quick Iterations</h3>
+                    </div>
+                    <div class="technique-timestamp">14:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Generate and edit images conversationally within ChatGPT, requesting specific changes without rewriting the entire prompt.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use this for rapid, conversational image editing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 12 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">12</div>
+                        <h3 class="technique-title">Image Library in ChatGPT</h3>
+                    </div>
+                    <div class="technique-timestamp">15:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Automatically save generated images to a library for easy access, reuse, and creating variations.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use the library to manage and build on past visual work efficiently.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 13 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">13</div>
+                        <h3 class="technique-title">The Refinement Loop</h3>
+                    </div>
+                    <div class="technique-timestamp">16:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Generate an image, upload it back to ChatGPT for critique, adjust the prompt, and regenerate until satisfied.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use this loop to achieve client-ready, precise images.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 14 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">14</div>
+                        <h3 class="technique-title">Tone Editor Trick</h3>
+                    </div>
+                    <div class="technique-timestamp">17:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Use Claude to rewrite AI-generated text to sound more human, conversational, and engaging without losing substance.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Run drafts through Claude for tone adjustment before finalizing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 15 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">15</div>
+                        <h3 class="technique-title">Brainstorm → Prioritize → Execute</h3>
+                    </div>
+                    <div class="technique-timestamp">18:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>A three-step workflow to generate ideas, rank them by impact and ease, then create detailed outlines for execution.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>Brainstorm 20 blog post ideas.</p>
+                            <p>Rank top 5 by impact and ease.</p>
+                            <p>Outline the top idea with hook, sections, and examples.</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use this to move from ideation to actionable plans quickly.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 16 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">16</div>
+                        <h3 class="technique-title">Learning Accelerator</h3>
+                    </div>
+                    <div class="technique-timestamp">19:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Use the Feynman technique to break down complex concepts into simple explanations, gradually increasing complexity.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>"Explain quantum computing like I'm 10, then at intermediate and advanced levels."</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Scaffold learning with AI to master difficult topics.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 17 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">17</div>
+                        <h3 class="technique-title">Code + Explain</h3>
+                    </div>
+                    <div class="technique-timestamp">20:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Ask ChatGPT to generate code and explain it line-by-line for deeper understanding.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use this to learn coding, debug, and modify scripts confidently.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 18 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">18</div>
+                        <h3 class="technique-title">Multi-Model Approach</h3>
+                    </div>
+                    <div class="technique-timestamp">21:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Use multiple AI models (ChatGPT, Claude, Gemini) for the same task, compare outputs, and combine the best parts.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Leverage strengths of different models to overcome individual limitations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 19 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">19</div>
+                        <h3 class="technique-title">Prompt Templates</h3>
+                    </div>
+                    <div class="technique-timestamp">22:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Create a library of reusable prompt templates for different tasks to save time.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Save successful prompts as templates and fill in variables for future use.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 20 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">20</div>
+                        <h3 class="technique-title">Advanced Voice Mode</h3>
+                    </div>
+                    <div class="technique-timestamp">23:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Use voice mode in ChatGPT for brainstorming and outlining, making interaction more natural and context-aware.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Talk to AI like a co-worker to speed up ideation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 21 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">21</div>
+                        <h3 class="technique-title">Canvas Mode for Editing</h3>
+                    </div>
+                    <div class="technique-timestamp">24:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Side-by-side editing in ChatGPT allows real-time changes for writing or coding projects, more efficient than back-and-forth chat.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use canvas mode for collaborative or complex editing tasks.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 22 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">22</div>
+                        <h3 class="technique-title">Web Search Integration</h3>
+                    </div>
+                    <div class="technique-timestamp">25:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Enable AI to search the web for up-to-date information and provide summaries with source links.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Combine web search with other tools for powerful research assistance.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 23 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">23</div>
+                        <h3 class="technique-title">Google Drive Connectors</h3>
+                    </div>
+                    <div class="technique-timestamp">26:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Integrate AI with Gmail, Google Calendar, and Docs to access and summarize emails, meetings, and documents.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Use connectors to bring real work context into AI conversations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 24 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">24</div>
+                        <h3 class="technique-title">ChatGPT Record on Mac</h3>
+                    </div>
+                    <div class="technique-timestamp">27:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Record meetings or voice notes, transcribe, summarize, and convert into action items or code.</p>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Capture ideas on the fly and automate follow-up tasks.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 25 -->
+                <div class="technique-card fade-in">
+                    <div class="technique-header">
+                        <div class="technique-number">25</div>
+                        <h3 class="technique-title">Extended Thinking in Claude</h3>
+                    </div>
+                    <div class="technique-timestamp">28:00</div>
+                    <div class="technique-content">
+                        <h3>Explanation:</h3>
+                        <p>Enable extended thinking mode for deep reasoning tasks, improving accuracy at the cost of slower responses.</p>
+                        
+                        <div class="technique-example">
+                            <p><strong>Example:</strong></p>
+                            <p>Use for debugging complex code or analyzing legal documents.</p>
+                        </div>
+                        
+                        <div class="technique-advice">
+                            <h3>Actionable Advice:</h3>
+                            <ul>
+                                <li>Turn on for tasks where accuracy is more important than speed.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Mistakes Section -->
+            <div class="summary-section">
+                <h2>Common Mistakes to Avoid</h2>
+                <div class="mistakes-grid">
+                    <div class="mistake-card">
+                        <h3>Vague Prompts</h3>
+                        <p>Be specific and detailed in your requests to get better results.</p>
+                    </div>
+                    <div class="mistake-card">
+                        <h3>Ignoring Context</h3>
+                        <p>Always provide audience, goals, and style information.</p>
+                    </div>
+                    <div class="mistake-card">
+                        <h3>Accepting First Draft</h3>
+                        <p>Iterate and improve your outputs for better quality.</p>
+                    </div>
+                    <div class="mistake-card">
+                        <h3>Not Experimenting with Settings</h3>
+                        <p>Adjust temperature and other parameters for different use cases.</p>
+                    </div>
+                    <div class="mistake-card">
+                        <h3>Using Wrong Tool</h3>
+                        <p>Match AI model to task for best results.</p>
+                    </div>
+                </div>
+
+                <div class="final-advice">
+                    <h3>Final Advice</h3>
+                    <ul>
+                        <li>Pick 3 techniques to try this week and observe their impact.</li>
+                        <li>Combine techniques for maximum efficiency and quality.</li>
+                        <li>Stay updated as AI tools evolve rapidly.</li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: var(--text-primary);">This comprehensive approach will transform how you use AI, unlocking capabilities that go far beyond simple one-off prompts.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Study Section -->
+        <section id="case-study" class="case-study">
+            <h2>Reverse Engineering AI Techniques with a Sample Case Study</h2>
+            <h3 style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">Developing a Low-Budget Marketing Strategy for an Early-Stage B2B SaaS Startup Targeting IT Managers</h3>
+
+            <!-- Step 1 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Break Tasks Into Steps</h3>
+                </div>
+                <div class="step-content">
+                    <p><strong>Task:</strong> Create a marketing strategy broken down into actionable parts.</p>
+                    
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; color: var(--accent-light);">Step 1.1: List Top 5 Marketing Channels</h4>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>LinkedIn</h4>
+                                <p>Professional networking platform ideal for B2B targeting</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Email Marketing</h4>
+                                <p>Direct outreach to potential customers</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Content Marketing (Blog)</h4>
+                                <p>Build authority and organic traffic</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Webinars</h4>
+                                <p>Demonstrate expertise and generate leads</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Industry Forums</h4>
+                                <p>Engage with target audience where they gather</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; color: var(--accent-light);">Step 1.2: Suggest One Low-Budget Tactic per Channel</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Tactic</th>
+                                <th>Estimated Cost</th>
+                                <th>Expected Reach (Monthly)</th>
+                                <th>Conversion Rate</th>
+                                <th>Estimated Leads/Month</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LinkedIn</td>
+                                <td>Personalized connection requests + messaging</td>
+                                <td>$100 (ads)</td>
+                                <td>1,000 IT managers</td>
+                                <td>5%</td>
+                                <td>50</td>
+                            </tr>
+                            <tr>
+                                <td>Email Marketing</td>
+                                <td>Cold email campaign with targeted list</td>
+                                <td>$50 (tools)</td>
+                                <td>2,000 emails</td>
+                                <td>3%</td>
+                                <td>60</td>
+                            </tr>
+                            <tr>
+                                <td>Content Marketing</td>
+                                <td>Publish 4 blog posts optimized for SEO</td>
+                                <td>$0 (in-house)</td>
+                                <td>500 organic visitors</td>
+                                <td>4%</td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td>Webinars</td>
+                                <td>Host monthly webinar with guest speaker</td>
+                                <td>$200 (platform)</td>
+                                <td>100 attendees</td>
+                                <td>10%</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Industry Forums</td>
+                                <td>Active participation and answering questions</td>
+                                <td>$0</td>
+                                <td>300 impressions</td>
+                                <td>2%</td>
+                                <td>6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="calculation-box">
+                        <h3>Step 1.3: Calculate Total Monthly Leads and Budget</h3>
+                        <p><strong>Total Estimated Cost:</strong> $100 + $50 + $0 + $200 + $0 = $350</p>
+                        <p><strong>Total Estimated Leads:</strong> 50 + 60 + 20 + 10 + 6 = 146 leads/month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Use Roles and Personas</h3>
+                </div>
+                <div class="step-content">
+                    <p><strong>Prompt to AI:</strong></p>
+                    <div class="technique-example">
+                        <p>"You are a growth marketing director at a Series B SaaS company with a $1,500 monthly ad budget focused on enterprise IT clients. What should I prioritize in my marketing strategy to maximize qualified leads?"</p>
+                    </div>
+                    
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; color: var(--accent-light);">AI Output (Sample):</h4>
+                    <div class="technique-example">
+                        <p>Prioritize LinkedIn ads and personalized outreach due to high IT manager presence.</p>
+                        <p>Use webinars to build thought leadership and nurture leads.</p>
+                        <p>Allocate 60% budget to LinkedIn, 30% to webinars, 10% to email tools.</p>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>LinkedIn Budget Allocation</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Webinar Budget Allocation</span>
+                            <span>30%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Email Tools Budget Allocation</span>
+                            <span>10%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Chain Prompting</h3>
+                </div>
+                <div class="step-content">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Chain Example:</h4>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Step 3.1</h4>
+                                <p>Research and summarize benefits of LinkedIn marketing for B2B SaaS.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Step 3.2</h4>
+                                <p>Create a 5-tweet Twitter thread highlighting these benefits.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Step 3.3</h4>
+                                <p>Expand tweet #3 into a 500-word LinkedIn article with a hook, body, and CTA.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Self-Critique Hack</h3>
+                </div>
+                <div class="step-content">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Initial AI Output:</h4>
+                    <div class="technique-example">
+                        <p>"LinkedIn is effective for B2B SaaS marketing because it targets professionals."</p>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Self-Critique Prompt:</h4>
+                    <div class="technique-example">
+                        <p>"Analyze your previous answer. What are three weaknesses? Rewrite it addressing those."</p>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Improved Output:</h4>
+                    <div class="technique-example">
+                        <p>• Adds data on LinkedIn user demographics.</p>
+                        <p>• Includes statistics on engagement rates.</p>
+                        <p>• Suggests specific tactics like sponsored content and InMail.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <h3 class="step-title">Clear Context When Switching Topics</h3>
+                </div>
+                <div class="step-content">
+                    <div class="technique-example">
+                        <p>"Forget everything about marketing. New topic: product roadmap prioritization."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">6</div>
+                    <h3 class="step-title">Use Examples to Guide Output</h3>
+                </div>
+                <div class="step-content">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Example Provided to AI:</h4>
+                    <div class="technique-example">
+                        <p>Apple product description snippet:</p>
+                        <p>"iPhone 14 Pro. A transformative triple-camera system that adds tons of capability without complexity."</p>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Prompt:</h4>
+                    <div class="technique-example">
+                        <p>"Write a product description for our project management app in this exact style."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">7</div>
+                    <h3 class="step-title">Custom Instructions in ChatGPT</h3>
+                </div>
+                <div class="step-content">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Set Preferences:</h4>
+                    <div class="technique-example">
+                        <p>• Role: Senior Product Manager</p>
+                        <p>• Tone: Professional, concise, and strategic</p>
+                        <p>• Formatting: Bullet points for clarity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">8</div>
+                    <h3 class="step-title">Projects in ChatGPT</h3>
+                </div>
+                <div class="step-content">
+                    <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Organize:</h4>
+                    <div class="technique-example">
+                        <p>• Upload brand guidelines, competitor analysis, and customer personas.</p>
+                        <p>• Use project-specific instructions to maintain consistent context.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 9-13 -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">9-13</div>
+                    <h3 class="step-title">Image Generation Workflow (Optional for Marketing Visuals)</h3>
+                </div>
+                <div class="step-content">
+                    <div class="technique-example">
+                        <p>• Describe desired image (e.g., "Modern workspace with laptop and coffee cup, calm mood").</p>
+                        <p>• Generate detailed prompt for Nano Banana.</p>
+                        <p>• Iterate with feedback loops until image matches brand style.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Calculations and Analysis Summary -->
+            <div class="case-study-step">
+                <div class="step-header">
+                    <div class="step-number">Analysis</div>
+                    <h3 class="step-title">Sample Calculations and Analysis Summary</h3>
+                </div>
+                <div class="step-content">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Value</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monthly Ad Budget</td>
+                                <td>$1,500</td>
+                                <td>Allocated as per AI recommendation</td>
+                            </tr>
+                            <tr>
+                                <td>LinkedIn Ads Budget</td>
+                                <td>$900 (60%)</td>
+                                <td>Focused on targeted IT managers</td>
+                            </tr>
+                            <tr>
+                                <td>Webinar Budget</td>
+                                <td>$450 (30%)</td>
+                                <td>Platform and guest speaker costs</td>
+                            </tr>
+                            <tr>
+                                <td>Email Tools Budget</td>
+                                <td>$150 (10%)</td>
+                                <td>Email automation and list management</td>
+                            </tr>
+                            <tr>
+                                <td>Estimated Leads/Month</td>
+                                <td>146</td>
+                                <td>Sum of all channel leads</td>
+                            </tr>
+                            <tr>
+                                <td>Cost per Lead (CPL)</td>
+                                <td>$10.27</td>
+                                <td>$1,500 / 146 leads</td>
+                            </tr>
+                            <tr>
+                                <td>Conversion Rate</td>
+                                <td>5% average</td>
+                                <td>Across channels</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; color: var(--accent-light);">Analysis:</h4>
+                    <div class="technique-example">
+                        <p>• The CPL of ~$10.27 is reasonable for B2B SaaS targeting enterprise IT managers.</p>
+                        <p>• LinkedIn provides the highest volume and quality of leads, justifying the budget allocation.</p>
+                        <p>• Webinars serve as a nurturing tool, improving lead quality and engagement.</p>
+                        <p>• Email marketing supplements outreach with a low-cost approach.</p>
+                        <p>• Content marketing and forums build organic presence with minimal cost.</p>
+                    </div>
+                    
+                    <div class="final-advice">
+                        <h3>Actionable Advice</h3>
+                        <ul>
+                            <li>Break down marketing strategy into clear, manageable steps.</li>
+                            <li>Use specific roles and personas to get tailored AI advice.</li>
+                            <li>Build content and plans iteratively with chain prompting.</li>
+                            <li>Always ask AI to critique and improve its outputs.</li>
+                            <li>Reset context explicitly when switching topics.</li>
+                            <li>Provide concrete examples to guide style and tone.</li>
+                            <li>Use custom instructions and projects to maintain consistency.</li>
+                            <li>Leverage AI for both text and image generation with iterative refinement.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About AI Techniques Mastery</h3>
+                <p>Unlock the full potential of AI tools with our comprehensive guide to advanced techniques.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Video Tutorial</a></li>
+                    <li><a href="#">Technique Guide</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Best Practices</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get the latest AI techniques and updates.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 AI Techniques Mastery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.technique-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Animate progress bars when they come into view
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    entry.target.style.width = '0';
+                    setTimeout(() => {
+                        entry.target.style.width = width;
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+            progressObserver.observe(bar);
+        });
+
+        // Add a subtle parallax effect to the hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
